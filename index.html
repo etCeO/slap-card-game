@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face-Off &amp; Slap</title><link rel="stylesheet" href="css/styles.css"></head>
+<body><main>
+<section id="lobby">
+  <h1>Face-Off &amp; Slap</h1>
+  <p class="lede">Two players, one deck, one pile. Run your opponent out of cards and you win.</p>
+  <ul class="rules">
+    <li>The deck is split 26/26. Players take turns playing their top card onto the pile.</li>
+    <li>A Jack, Queen, King or Ace starts a face-off: the other player gets 1, 2, 3 or 4 chances to answer with a face card. If they fail, you collect the whole pile.</li>
+    <li>Each player has one secret-to-the-rules slap pattern: <b>doubles</b> (top two ranks match), <b>sandwich</b> (top and third card match) or <b>topBottom</b> (bottom and top match). When your pattern shows up, someone with that pattern slaps and takes the cards.</li>
+    <li>A player with no cards on their turn is out. Last player standing wins.</li>
+  </ul>
+  <button id="start" class="btn">Start game</button>
+</section>
+<section id="table" hidden aria-label="Card table">
+  <div class="seat" id="seat2"><h2>Player 2</h2><small id="pat2"></small>
+    <button class="stack" disabled aria-label="Player 2 deck"><span class="n" id="n2">26</span></button></div>
+  <div id="center"><div id="pile" aria-label="Center pile"></div><p id="pilecount"></p><p id="status" role="status" aria-live="polite"></p></div>
+  <div class="seat" id="seat1"><h2>You (Player 1)</h2><small id="pat1"></small>
+    <button class="stack" id="deck1" aria-label="Play your top card" disabled><span class="n" id="n1">26</span></button></div>
+  <ol id="log" aria-label="Game events"></ol>
+</section>
+<section id="result" hidden><h2></h2><p id="summary"></p><button id="again" class="btn">New game</button></section>
+<section id="feedback">
+  <h2>Send feedback</h2>
+  <form id="fb" novalidate>
+    <label for="name">Name</label><input id="name" name="name" required autocomplete="name">
+    <label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email">
+    <label for="message">Feedback</label><textarea id="message" name="message" rows="5" required></textarea>
+    <button class="btn" type="submit">Submit Feedback</button>
+    <p id="fbstatus" role="status"></p>
+  </form>
+</section>
+</main>
+<script type="module" src="js/ui.js"></script><script type="module" src="js/feedback.js"></script>
+</body></html>

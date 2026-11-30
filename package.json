@@ -1,0 +1,1 @@
+{"name":"face-off-slap","private":true,"type":"module","scripts":{"test":"node --test tests/game.test.js","start":"npx serve ."}}
