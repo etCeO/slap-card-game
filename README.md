@@ -1,31 +1,91 @@
-# SlapJack Card Game
+# Slap Card Game: From Java Console App to Web Game
 
-- A simulation of the classic Slap card game that models core gameplay mechanics, evaluating multiple card combinations such as rank pairs and face cards to accurately determine valid slaps and game outcomes.
+This repository holds one card game built twice: first as a Java console program for a programming course, then as an interactive browser game built from scratch with AI assistance. Keeping both here shows how the same game logic moves from one platform to another.
 
-## Author Info
+**Play the web version: [etceo.github.io/slap-card-game](https://etceo.github.io/slap-card-game/)**
 
-- Full Name: Ethan E. Lopez
-- Chapman Email: etlopez@chapman.edu
+| | Java console program | Face-Off & Slap (website) |
+|---|---|---|
+| What it is | Original course project | Browser game based on that project |
+| Languages and tools | Java | HTML, CSS, JavaScript (ES modules), Node test runner, Formspree, GitHub Pages |
+| Where it lives | Root of this repo (`*.java`) | Root of this repo (`index.html`, `css/`, `js/`, `tests/`) |
 
-## Usage
+---
 
-1. Compile program using compiler statements suitable for Java.
-2. Run the executable to begin the game simulation.
-3. The program executes the game logic automatically and shows the results of each turn and slap calculation.
+## Project 1: Java console program
 
-## Input Format
+A simulation of a slap-style card game with face-card challenges, written in Java and run in the terminal.
 
-- The program uses a standard deck of 52 cards.
-- Cards consist of a rank and suit, implemented either internally or specified through a predefined input structure.
-- In case user input is required, players interact through console prompts while actions like slapping are executed.
-- All game rules follow the conventional SlapJack movements.
+**How the game works, as implemented in the code**
+- A standard 52-card deck is dealt randomly, 26 cards to each of two players.
+- Players take turns playing their top card onto a center pile.
+- A Jack, Queen, King or Ace starts a face-off: the next player gets 1, 2, 3 or 4 chances to answer with a face card. If they fail, the player who started it collects the pile.
+- Each player is given one slap pattern (doubles, sandwich or top-bottom). When a player's pattern appears in the pile, a slap is resolved and cards change hands.
+- A player with no cards on their turn is eliminated, and the last player remaining wins.
 
-## Implementation Details
+**Classes:** `Card`, `Deck`, `Dealer`, `Player`, `Game` (turn order, face-offs, slaps, winner), `Driver` (runs a game), `TestCards` (tests for Card, Deck and Dealer).
 
-- The program uses object-based concepts to model cards, decks, and players.
-- Game logic evaluates slap conditions, such as:
-1. Rank Pairs
-2. Face Cards (Jack, Queen, King)
-3. Other defined valid slap combinations
-- A control loop is used for turn progression, slap detection, and card pile updating.
-- The simulation defines the termination conditions of the games and the winner through the remaining cards or successful slaps.
+**Run it**
+```
+javac *.java
+java Driver
+```
+
+## Project 2: Face-Off & Slap (website)
+
+A visual version of the same game that runs in the browser. You play Player 1 by clicking your deck, and the computer plays Player 2 using the original game logic.
+
+**Features**
+- Lobby with a short rules summary, and an animated deal.
+- Card table with both decks, a center pile, card counts, each player's slap pattern, and a highlighted active player.
+- Face-offs, slaps and pile collection play out step by step, with an event log.
+- Winner screen and a New Game button that resets the game.
+- Responsive layout for desktop and mobile.
+- Feedback form (name, email, message) connected to Formspree.
+
+**How it maps to the Java code**
+
+| Java | JavaScript |
+|---|---|
+| `Card` | `js/card.js` |
+| `Deck`, `Dealer` | `js/deck.js` |
+| `Player` | `js/player.js` |
+| `Game` (`play()` loop) | `js/game.js` (`step()` runs one turn and returns events) |
+| `Driver` (console output) | `js/ui.js` (renders the table) |
+| `TestCards` | `tests/game.test.js` |
+
+**Two deliberate changes from the Java behavior**
+1. In the Java code, "doubles" and "sandwich" slaps moved the wrong cards because items were removed from a list while looping over it. The web version collects the last 2 and last 3 cards, as the original comments describe.
+2. The Java code never reset its face-off success flag between face-offs, so a stale value could decide a later one. The web version resets it each time.
+
+The web version supports two players, matching the Java game's working behavior.
+
+**Run it locally** (needs Node 18+ for tests; the page itself needs only a static server because browsers block ES modules from `file://`)
+```
+npm test
+npm start
+```
+
+## How AI assistance was used
+
+The website was built with an AI assistant (Claude) rather than written by hand. My role was to direct and evaluate the work:
+- Providing the original Java source and the requirements, including that the website had to follow my program's actual rules.
+- Reviewing the AI's analysis of my code, including the bugs it found, and deciding which to fix.
+- Requesting and reviewing a visual spacing refinement, and keeping the original color palette and design.
+- Setting up the Formspree form, the GitHub repository, and GitHub Pages hosting.
+
+The JavaScript, HTML and CSS were generated by the AI, so I'm presenting this as AI-assisted work, not hand-written code. Unit tests cover dealing, slap collection, face-offs and full-game simulations, to check that the web logic behaves as intended.
+
+## Repository layout
+
+```
+.
+├── Card.java  Deck.java  Dealer.java  Player.java
+├── Game.java  Driver.java  TestCards.java      Java project
+├── index.html  css/  js/  tests/  package.json  Website
+└── README.md
+```
+
+## Author
+
+Ethan E. Lopez · [GitHub: etCeO](https://github.com/etCeO)
