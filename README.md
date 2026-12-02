@@ -4,6 +4,8 @@ This repository holds one card game built twice: first as a Java console program
 
 **Play the web version: [etceo.github.io/slap-card-game](https://etceo.github.io/slap-card-game/)**
 
+![Face-Off & Slap card table mid-game](screenshot.png)
+
 | | Java console program | Face-Off & Slap (website) |
 |---|---|---|
 | What it is | Original course project | Browser game based on that project |
